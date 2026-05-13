@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vidal & Fils — Électricité générale à Aix-en-Provence depuis 1978</title>
+  <meta name="description" content="Entreprise familiale d'électriciens. Installation, dépannage, mise aux normes, domotique. Aix-en-Provence et alentours. Trois générations de savoir-faire.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1B2D'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='serif' font-size='18' fill='%23B87333'%3EV%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --nuit: #0F1B2D;
+      --nuit-doux: #1A2A40;
+      --nuit-leger: #2D3F58;
+      --cuivre: #B87333;
+      --cuivre-clair: #D08A4A;
+      --cuivre-fonce: #8C5524;
+      --creme: #FAF6F0;
+      --creme-doux: #F0E9DC;
+      --gris: #6B7280;
+      --gris-clair: #B8BFC9;
+      --bordure: rgba(15, 27, 45, 0.10);
+
+      --pad-x: clamp(24px, 5vw, 64px);
+      --pad-section: clamp(80px, 11vw, 140px);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--creme);
+      color: var(--nuit);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--cuivre); color: var(--creme); }
+
+    /* ============ BANDEAU DÉMO ============ */
+    .demo-banner {
+      background: var(--nuit);
+      color: var(--creme);
+      padding: 10px var(--pad-x);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .demo-banner-label {
+      color: var(--cuivre-clair);
+      font-weight: 500;
+    }
+
+    .demo-banner a {
+      color: var(--creme);
+      border-bottom: 1px solid var(--cuivre);
+      padding-bottom: 1px;
+      transition: color 0.3s;
+    }
+
+    .demo-banner a:hover { color: var(--cuivre-clair); }
+
+    /* ============ HEADER ============ */
+    .header {
+      padding: 28px var(--pad-x);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--bordure);
+      background: var(--creme);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--nuit);
+      letter-spacing: -0.01em;
+    }
+
+    .wordmark-ampersand {
+      font-style: italic;
+      color: var(--cuivre);
+      margin: 0 4px;
+    }
+
+    .wordmark-tagline {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-top: 4px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav a {
+      transition: color 0.3s;
+    }
+
+    .nav a:hover { color: var(--cuivre); }
+
+    .nav-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--nuit);
+      color: var(--creme);
+      padding: 10px 18px;
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+
+    .nav-phone:hover { background: var(--cuivre); color: var(--nuit) !important; }
+
+    .nav-phone svg { width: 14px; height: 14px; }
+
+    /* ============ HERO ============ */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 130px);
+      align-items: stretch;
+    }
+
+    .hero-text {
+      padding: clamp(48px, 8vw, 96px) clamp(32px, 5vw, 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--creme);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cuivre);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--cuivre);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(40px, 5.5vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      color: var(--nuit);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--cuivre);
+    }
+
+    .hero-sub {
+      margin-top: 32px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--nuit-leger);
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 380px;
+    }
+
+    .btn {
+      padding: 16px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: all 0.3s ease;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--nuit);
+      color: var(--creme);
+    }
+
+    .btn-primary:hover {
+      background: var(--cuivre);
+      color: var(--nuit);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--nuit);
+      color: var(--nuit);
+    }
+
+    .btn-secondary:hover {
+      background: var(--nuit);
+      color: var(--creme);
+    }
+
+    .btn svg { width: 16px; height: 16px; }
+
+    .hero-visual {
+      background-color: var(--nuit);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7) contrast(1.1) saturate(0.85);
+    }
+
+    .hero-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(15,27,45,0.6) 100%);
+    }
+
+    .hero-stamp {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      color: var(--creme);
+      max-width: 280px;
+    }
+
+    .hero-stamp-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 64px;
+      line-height: 1;
+      color: var(--cuivre-clair);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stamp-text {
+      margin-top: 8px;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--creme);
+      opacity: 0.9;
+    }
+
+    /* ============ URGENCE BAR ============ */
+    .urgence {
+      background: var(--nuit);
+      color: var(--creme);
+      padding: 32px var(--pad-x);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .urgence-icon {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--cuivre);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cuivre);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .urgence-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .urgence-text strong {
+      font-style: normal;
+      font-weight: 500;
+      color: var(--cuivre-clair);
+    }
+
+    .urgence-cta {
+      padding: 12px 24px;
+      background: var(--cuivre);
+      color: var(--nuit);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: background 0.3s;
+    }
+
+    .urgence-cta:hover { background: var(--cuivre-clair); }
+
+    /* ============ SECTION TEMPLATE ============ */
+    .section {
+      padding: var(--pad-section) var(--pad-x);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 64px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--bordure);
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cuivre);
+    }
+
+    .section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--nuit-leger);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(36px, 4.5vw, 60px);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin-bottom: 64px;
+      max-width: 800px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--cuivre);
+    }
+
+    /* ============ SERVICES ============ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--bordure);
+      border: 1px solid var(--bordure);
+      max-width: 1200px;
+    }
+
+    .service-card {
+      background: var(--creme);
+      padding: 48px 40px;
+      transition: background 0.3s;
+      position: relative;
+    }
+
+    .service-card:hover {
+      background: var(--creme-doux);
+    }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 32px;
+      color: var(--cuivre);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 26px;
+      color: var(--nuit);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .service-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--nuit-leger);
+      margin-bottom: 20px;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .service-list li {
+      font-size: 13px;
+      color: var(--gris);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .service-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--cuivre);
+    }
+
+    /* ============ HISTOIRE ============ */
+    .histoire {
+      background: var(--nuit);
+      color: var(--creme);
+    }
+
+    .histoire .section-header { border-color: rgba(250, 246, 240, 0.1); }
+    .histoire .section-num { color: var(--gris-clair); }
+    .histoire .section-title { color: var(--creme); }
+
+    .histoire-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      max-width: 1200px;
+      align-items: start;
+    }
+
+    .histoire-visual {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .histoire-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8) saturate(0.7);
+    }
+
+    .histoire-visual-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid var(--cuivre);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .histoire-content p {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 20px;
+      line-height: 1.65;
+      color: var(--creme);
+      margin-bottom: 24px;
+    }
+
+    .histoire-content p.lead {
+      font-size: 28px;
+      line-height: 1.4;
+      color: var(--creme);
+      margin-bottom: 32px;
+    }
+
+    .histoire-content p.lead em {
+      font-style: italic;
+      color: var(--cuivre-clair);
+    }
+
+    .histoire-generations {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(250, 246, 240, 0.1);
+    }
+
+    .generation-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 36px;
+      color: var(--cuivre);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .generation-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: var(--creme);
+      margin-bottom: 4px;
+    }
+
+    .generation-role {
+      font-size: 12px;
+      color: var(--gris-clair);
+      letter-spacing: 0.05em;
+    }
+
+    /* ============ ZONES ============ */
+    .zones {
+      background: var(--creme);
+    }
+
+    .zones-intro {
+      max-width: 600px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--nuit-leger);
+      margin-bottom: 56px;
+    }
+
+    .zones-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 32px;
+      max-width: 1100px;
+    }
+
+    .zone {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--bordure);
+      color: var(--nuit);
+      transition: color 0.3s;
+      cursor: default;
+    }
+
+    .zone:hover { color: var(--cuivre); }
+
+    .zone-asterisk {
+      color: var(--cuivre);
+      margin-right: 6px;
+      font-style: italic;
+    }
+
+    /* ============ CONTACT ============ */
+    .contact {
+      background: var(--nuit);
+      color: var(--creme);
+      padding: var(--pad-section) var(--pad-x);
+      text-align: center;
+    }
+
+    .contact-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cuivre);
+      margin-bottom: 24px;
+    }
+
+    .contact-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--creme);
+      margin-bottom: 24px;
+    }
+
+    .contact-title em {
+      font-style: italic;
+      color: var(--cuivre);
+    }
+
+    .contact-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--gris-clair);
+      max-width: 540px;
+      margin: 0 auto 48px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .contact-card {
+      padding: 32px 28px;
+      border: 1px solid rgba(250, 246, 240, 0.15);
+      transition: border-color 0.3s;
+    }
+
+    .contact-card:hover { border-color: var(--cuivre); }
+
+    .contact-card-label {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cuivre);
+      margin-bottom: 16px;
+    }
+
+    .contact-card-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--creme);
+      line-height: 1.3;
+    }
+
+    .contact-card-value a {
+      transition: color 0.3s;
+    }
+
+    .contact-card-value a:hover { color: var(--cuivre); }
+
+    .contact-card-meta {
+      display: block;
+      margin-top: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--gris-clair);
+      letter-spacing: 0.02em;
+    }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      background: var(--nuit-doux);
+      color: var(--gris-clair);
+      padding: 48px var(--pad-x) 32px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--cuivre);
+      margin-bottom: 8px;
+    }
+
+    .footer-meta {
+      margin-top: 16px;
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1000px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 360px; }
+      .histoire-grid { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .zones-list { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    @media (max-width: 700px) {
+      .nav a:not(.nav-phone) { display: none; }
+      .urgence { flex-direction: column; gap: 16px; }
+      .urgence-text { font-size: 18px; }
+      .histoire-generations { grid-template-columns: 1fr; gap: 24px; }
+      .zones-list { grid-template-columns: 1fr; }
+      .wordmark-tagline { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bandeau démo -->
+  <div class="demo-banner">
+    <span><span class="demo-banner-label">Démonstration</span> · Ce site est une étude de cas conçue par Maison Midas.</span>
+    <a href="maison-midas-landing-v8.html">← Retour à Maison Midas</a>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="wordmark">
+      Vidal<span class="wordmark-ampersand">&amp;</span>Fils
+      <span class="wordmark-tagline">Électricité générale</span>
+    </div>
+    <nav class="nav">
+      <a href="#services">Prestations</a>
+      <a href="#histoire">L'histoire</a>
+      <a href="#zones">Zones</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+33442000000" class="nav-phone">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.5 14.4l-2.6-.8c-.3-.1-.6 0-.8.2l-.9.9c-1.4-.7-2.6-1.8-3.3-3.3l.9-.9c.2-.2.3-.5.2-.8l-.8-2.6c-.1-.4-.5-.6-.9-.6H7c-.6 0-1 .5-1 1.1.5 6 5.4 10.9 11.4 11.4.6 0 1.1-.5 1.1-1v-2.6c0-.4-.2-.7-.5-.9z"/>
+        </svg>
+        04 42 00 00 00
+      </a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Aix-en-Provence · Depuis 1978</div>
+      <h1 class="hero-title">
+        Trois générations<br>
+        d'électriciens,<br>
+        <em>en Provence.</em>
+      </h1>
+      <p class="hero-sub">
+        Installation, dépannage, mise aux normes et domotique.
+        Une entreprise familiale qui exerce le même métier depuis
+        bientôt cinquante ans.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">
+          Demander un devis gratuit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="tel:+33442000000" class="btn btn-secondary">
+          Appeler maintenant — 04 42 00 00 00
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img
+        src="https://images.unsplash.com/photo-1601913616794-3d29ee6ce8eb?fm=jpg&q=85&w=1600&auto=format&fit=crop"
+        alt="Façade de l'entreprise Vidal & Fils"
+        loading="eager">
+      <div class="hero-visual-overlay"></div>
+      <div class="hero-stamp">
+        <div class="hero-stamp-year">1978</div>
+        <div class="hero-stamp-text">— Marcel Vidal ouvre son premier atelier rue de la République, Aix-en-Provence.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Urgence -->
+  <section class="urgence">
+    <div class="urgence-icon">!</div>
+    <div class="urgence-text">
+      <strong>Panne électrique ?</strong> Intervention 7 jours sur 7,
+      24 heures sur 24, dans le pays d'Aix.
+    </div>
+    <a href="tel:+33442000000" class="urgence-cta">Appel urgence — 04 42 00 00 00</a>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <div class="section-label">Les prestations</div>
+      <div class="section-num">— I</div>
+    </div>
+
+    <h2 class="section-title">
+      Tout ce qui passe par<br>
+      un <em>fil de cuivre</em>.
+    </h2>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Installation neuve</h3>
+        <p class="service-desc">
+          Maisons individuelles, appartements, locaux professionnels.
+          Tableau, circuits, points lumineux, conformité NF C 15-100.
+        </p>
+        <ul class="service-list">
+          <li>Plans et études chiffrées sous trois jours</li>
+          <li>Chantiers neufs et rénovations lourdes</li>
+          <li>Garantie décennale</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Dépannage 7j/7</h3>
+        <p class="service-desc">
+          Une panne, un disjoncteur qui saute, une prise qui chauffe.
+          Un de nos électriciens intervient sous deux heures dans le
+          centre d'Aix, sous quatre heures en périphérie.
+        </p>
+        <ul class="service-list">
+          <li>Diagnostic gratuit à domicile</li>
+          <li>Devis avant intervention</li>
+          <li>Astreinte nuits et week-ends</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Mise aux normes</h3>
+        <p class="service-desc">
+          Avant vente, location ou simplement pour dormir tranquille.
+          Diagnostic complet de votre installation, remise aux normes
+          des points sensibles, attestation Consuel.
+        </p>
+        <ul class="service-list">
+          <li>Diagnostic électrique vente / location</li>
+          <li>Mise en sécurité partielle ou totale</li>
+          <li>Délivrance Consuel</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3 class="service-name">Domotique &amp; éclairage</h3>
+        <p class="service-desc">
+          Volets, éclairage scénarisé, alarme, interphone vidéo,
+          bornes de recharge pour véhicule électrique. Solutions
+          Somfy, KNX, Legrand.
+        </p>
+        <ul class="service-list">
+          <li>Étude personnalisée</li>
+          <li>Compatibilité Apple Home et Google Home</li>
+          <li>Maintenance annuelle proposée</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Histoire -->
+  <section class="section histoire" id="histoire">
+    <div class="section-header">
+      <div class="section-label">L'histoire de la maison</div>
+      <div class="section-num">— II</div>
+    </div>
+
+    <h2 class="section-title">
+      Quarante-sept ans à<br>
+      faire le <em>même métier</em>.
+    </h2>
+
+    <div class="histoire-grid">
+      <div class="histoire-visual">
+        <img
+          src="https://images.unsplash.com/photo-1601922245011-b614dad27246?fm=jpg&q=85&w=1200&auto=format&fit=crop"
+          alt="Bâtiment ancien à Aix-en-Provence"
+          loading="lazy">
+        <div class="histoire-visual-frame"></div>
+      </div>
+
+      <div class="histoire-content">
+        <p class="lead">
+          Vidal &amp; Fils est née un matin de septembre 1978, quand notre
+          grand-père Marcel a accroché sa première <em>enseigne</em> rue
+          de la République.
+        </p>
+        <p>
+          À l'époque, l'entreprise tenait dans un local de douze mètres
+          carrés, avec une camionnette Renault et deux ouvriers. Marcel
+          y travaillait six jours sur sept, parfois sept. Son carnet de
+          rendez-vous est encore conservé dans un tiroir.
+        </p>
+        <p>
+          Aujourd'hui, l'équipe compte sept électriciens, deux camionnettes,
+          un atelier dans la zone des Milles. On utilise des outils que
+          Marcel n'aurait pas reconnus. Mais la manière de tirer un câble
+          n'a pas changé. La manière de répondre au téléphone non plus.
+        </p>
+
+        <div class="histoire-generations">
+          <div>
+            <div class="generation-year">1978</div>
+            <div class="generation-name">Marcel</div>
+            <div class="generation-role">Fondateur</div>
+          </div>
+          <div>
+            <div class="generation-year">2001</div>
+            <div class="generation-name">Christian</div>
+            <div class="generation-role">Repreneur</div>
+          </div>
+          <div>
+            <div class="generation-year">2018</div>
+            <div class="generation-name">Thomas</div>
+            <div class="generation-role">Troisième génération</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zones -->
+  <section class="section zones" id="zones">
+    <div class="section-header">
+      <div class="section-label">Zones d'intervention</div>
+      <div class="section-num">— III</div>
+    </div>
+
+    <h2 class="section-title">
+      Le pays d'Aix,<br>
+      <em>de bout en bout</em>.
+    </h2>
+
+    <p class="zones-intro">
+      Nous intervenons sans frais de déplacement dans toutes ces communes.
+      Au-delà, sur devis particulier.
+    </p>
+
+    <div class="zones-list">
+      <div class="zone"><span class="zone-asterisk">*</span>Aix-en-Provence</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Puyricard</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Luynes</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Le Tholonet</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Venelles</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Saint-Marc-Jaumegarde</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Bouc-Bel-Air</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Gardanne</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Meyreuil</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Les Pennes-Mirabeau</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Cabriès</div>
+      <div class="zone"><span class="zone-asterisk">*</span>Simiane-Collongue</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="contact-eyebrow">Demander un devis</div>
+    <h2 class="contact-title">
+      Un devis, c'est <em>gratuit</em>.<br>
+      Un rendez-vous, c'est <em>simple</em>.
+    </h2>
+    <p class="contact-sub">
+      Décrochez votre téléphone, écrivez-nous, ou passez à l'atelier
+      des Milles. On vous rappelle dans la journée.
+    </p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-card-label">Téléphone</div>
+        <div class="contact-card-value">
+          <a href="tel:+33442000000">04 42 00 00 00</a>
+          <span class="contact-card-meta">Lun-Sam · 7h-19h · urgences 24/7</span>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-label">Courriel</div>
+        <div class="contact-card-value">
+          <a href="mailto:contact@vidal-electricite.fr">contact@vidal-<wbr>electricite.fr</a>
+          <span class="contact-card-meta">Réponse sous 24h ouvrées</span>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-label">Atelier</div>
+        <div class="contact-card-value">
+          12 avenue de la Pioline<br>
+          13290 Les Milles
+          <span class="contact-card-meta">Accueil sur rendez-vous</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand">Vidal &amp; Fils — Électricité générale</div>
+    <div>Aix-en-Provence · Depuis 1978 · SIRET fictif (étude de cas)</div>
+    <div class="footer-meta">
+      Site de démonstration conçu par <a href="maison-midas-landing-v8.html" style="color: var(--cuivre);">Maison Midas</a>.
+      Vidal &amp; Fils est une entreprise fictive.
+    </div>
+  </footer>
+
+</body>
+</html>
